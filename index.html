@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="ko" data-theme="light" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>비즈니스 3개국어 — 매일 5문장</title>
+<meta name="description" content="매일 아침 6시, 중급 비즈니스 영어·중국어·일본어 5문장. 한자를 누르면 훈음이 나옵니다.">
+<meta name="theme-color" content="#f5f7fc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="3개국어">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>:root{
+  --bg:#f5f7fc; --card:#ffffff; --ink:#111a2e; --muted:#5c6780; --line:#e4e8f3;
+  --brand:#2563eb; --brand-soft:#e8efff; --accent:#f59e0b; --ok:#10b981;
+  --shadow:0 6px 24px rgba(20,35,80,.07);
+  --radius:18px;
+  --zh:'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif;
+  --ja:'Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0b1220; --card:#131d30; --ink:#e9effb; --muted:#93a2bd; --line:#25314a;
+  --brand:#6aa4ff; --brand-soft:#1b2b47; --accent:#fbbf24; --ok:#34d399;
+  --shadow:0 8px 28px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+
+/* 상단 */
+.topbar{
+  position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:14px 18px 10px;
+  background:linear-gradient(180deg,var(--bg) 70%,rgba(0,0,0,0));
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#2563eb,#0ea5e9);color:#fff;font-weight:900;font-size:18px;
+  box-shadow:0 4px 14px rgba(37,99,235,.35); flex:none;
+}
+.topbar h1{font-size:17px;line-height:1.2;letter-spacing:-.01em}
+.topbar p{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:40px;height:40px;border-radius:12px;background:var(--card);box-shadow:var(--shadow);font-size:18px;flex:none}
+
+main{max-width:760px;margin:0 auto;padding:0 14px}
+.view[hidden]{display:none}
+
+/* 날짜 */
+.daybar{display:flex;align-items:center;gap:8px;margin:6px 2px 12px}
+.ghost{width:36px;height:36px;border-radius:10px;background:var(--card);box-shadow:var(--shadow);color:var(--muted);font-size:18px;flex:none}
+.daypick{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;position:relative}
+.daypick strong{font-size:15px}
+.daypick input{
+  position:absolute;inset:0;opacity:0;width:100%;height:100%;border:0;cursor:pointer;
+}
+.today-btn{font-size:12px;color:var(--brand);background:var(--brand-soft);padding:4px 8px;border-radius:8px;flex:none}
+
+/* 필터 칩 */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;padding:7px 13px;border-radius:999px;background:var(--card);color:var(--muted);
+  font-size:13px;font-weight:600;box-shadow:var(--shadow);border:1px solid transparent;white-space:nowrap;
+}
+.chip.active{background:var(--brand);color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.3)}
+
+/* 도구 */
+.toolbar{display:flex;gap:7px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.toggle,.speed{
+  padding:7px 11px;border-radius:10px;background:var(--card);color:var(--muted);
+  font-size:12.5px;font-weight:600;box-shadow:var(--shadow);
+}
+.toggle.on{background:var(--brand-soft);color:var(--brand)}
+.speed{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 문장 카드 */
+.card{
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:14px 15px 12px;margin-bottom:13px;border:1px solid rgba(120,140,180,.08);
+}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.num{
+  width:22px;height:22px;border-radius:7px;background:var(--brand);color:#fff;
+  font-size:12px;font-weight:800;display:grid;place-items:center;flex:none;
+}
+.cat{font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:3px 8px;border-radius:6px}
+.star{margin-left:auto;font-size:18px;line-height:1;color:#c8cfdd;padding:4px}
+.star.on{color:var(--accent)}
+
+.line{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+.line:first-of-type{border-top:0}
+.tag{
+  flex:none;width:34px;font-size:10px;font-weight:800;letter-spacing:.03em;color:var(--muted);
+  padding-top:5px;text-transform:uppercase;
+}
+.txt{flex:1;min-width:0;font-size:16.5px;line-height:1.55;overflow-wrap:anywhere;word-break:normal}
+.txt.en{font-family:Georgia,'Times New Roman',serif;font-size:16.5px;overflow-wrap:break-word}
+.txt.zh{font-family:var(--zh);font-size:17.5px;letter-spacing:.01em;overflow-wrap:anywhere;word-break:break-all}
+.txt.ja{font-family:var(--ja);font-size:17.5px;overflow-wrap:anywhere;word-break:normal}
+.txt.ko{color:var(--muted);font-size:14.5px;word-break:keep-all;overflow-wrap:break-word}
+.pinyin{
+  font-family:'Segoe UI',system-ui,sans-serif;color:var(--brand);font-size:13.5px;
+  margin-top:3px;line-height:1.45;letter-spacing:.01em;
+}
+.spk{
+  flex:none;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);
+  color:var(--brand);font-size:14px;display:grid;place-items:center;
+}
+.spk.playing{background:var(--brand);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(.92)}}
+
+.hanja{
+  cursor:pointer;border-radius:4px;padding:0 1px;
+  background:linear-gradient(180deg,transparent 62%,rgba(37,99,235,.16) 62%);
+  -webkit-tap-highlight-color:transparent;
+}
+html[data-theme="dark"] .hanja{background:linear-gradient(180deg,transparent 62%,rgba(106,164,255,.22) 62%)}
+.hanja:active{background:var(--brand);color:#fff}
+ruby{ruby-position:over}
+rt{font-size:.5em;color:var(--muted);font-weight:500;letter-spacing:0}
+
+.tip{
+  margin-top:8px;padding:9px 11px;border-radius:10px;background:var(--brand-soft);
+  color:var(--ink);font-size:12.8px;line-height:1.5;
+}
+.tip b{color:var(--brand)}
+.card-foot{display:flex;justify-content:flex-end;margin-top:9px}
+.seq{
+  font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);
+  padding:7px 12px;border-radius:9px;
+}
+.seq.playing{background:var(--brand);color:#fff}
+
+/* 가리기 */
+.secret{filter:blur(7px);cursor:pointer;user-select:none;transition:filter .15s}
+.secret.revealed{filter:none}
+.ja-txt.hide-ruby rt{visibility:hidden}
+.ja-txt.revealed rt{visibility:visible}
+
+.hint-foot{text-align:center;color:var(--muted);font-size:12px;margin:4px 0 14px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+
+/* 복습 */
+.view-title{font-size:19px;margin:8px 2px 4px}
+.sub{font-size:13px;color:var(--muted);margin:4px 2px 12px}
+.hzgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:24px}
+.hzcell{
+  background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:10px 4px;text-align:center;
+}
+.hzcell .big{font-size:26px;font-family:var(--zh);line-height:1.2}
+.hzcell .small{font-size:10.5px;color:var(--muted);margin-top:2px}
+
+/* 아카이브 */
+.archive{list-style:none;padding:0;margin:0}
+.archive li{margin-bottom:9px}
+.archive button{
+  width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+  background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:13px 15px;
+}
+.archive .d{font-weight:800;font-size:14px}
+.archive .t{font-size:12px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.archive .n{font-size:11px;color:var(--brand);background:var(--brand-soft);padding:3px 8px;border-radius:7px;flex:none}
+
+/* 토스트 */
+.toast{
+  position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;padding:10px 15px;border-radius:11px;
+  opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:60;white-space:nowrap;max-width:92vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 탭바 */
+.tabbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;
+  background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.tab{flex:1;padding:7px 4px;border-radius:10px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.tab.active{color:var(--brand);background:var(--brand-soft)}
+
+/* 바텀시트 */
+.sheet-wrap{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet-wrap[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(5,10,25,.5);backdrop-filter:blur(2px)}
+.sheet{
+  position:relative;width:100%;max-width:520px;background:var(--card);
+  border-radius:24px 24px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:up .22s ease-out;
+}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-close{position:absolute;right:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--bg);color:var(--muted)}
+.sheet-char{font-size:64px;line-height:1.1;text-align:center;font-family:var(--zh);margin:6px 0 4px}
+.sheet-hun{text-align:center;font-size:26px;font-weight:800;letter-spacing:-.01em}
+.sheet-hun .q{color:var(--brand)}
+.sheet-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0 4px}
+.sheet-chips span{
+  font-size:12.5px;background:var(--bg);border:1px solid var(--line);
+  padding:6px 10px;border-radius:9px;color:var(--muted);
+}
+.sheet-chips span b{color:var(--ink);font-weight:700}
+.sheet-note{text-align:center;font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.bookbtn{
+  display:block;width:100%;margin-top:16px;padding:12px;border-radius:12px;
+  background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px;
+}
+.bookbtn.on{background:var(--accent);color:#3a2600}
+
+@media (min-width:680px){
+  .txt{font-size:17.5px}
+  .card{padding:16px 18px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">3</span>
+    <div>
+      <h1>비즈니스 3개국어</h1>
+      <p id="dayTheme">오늘의 비즈니스 회화 5문장</p>
+    </div>
+  </div>
+  <button id="themeBtn" class="icon-btn" aria-label="다크·라이트 모드 전환">🌙</button>
+</header>
+
+<main>
+  <section id="view-study" class="view">
+    <div class="daybar">
+      <button id="prevDay" class="ghost" aria-label="이전 날짜">‹</button>
+      <div class="daypick">
+        <strong id="dateLabel"></strong>
+        <input type="date" id="dateInput" aria-label="학습 날짜 선택">
+      </div>
+      <button id="nextDay" class="ghost" aria-label="다음 날짜">›</button>
+      <button id="todayBtn" class="today-btn">오늘</button>
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div class="toolbar">
+      <button class="toggle" data-hide="ko">🙈 뜻</button>
+      <button class="toggle" data-hide="pinyin">🔤 병음</button>
+      <button class="toggle" data-hide="ruby">🈁 후리가나</button>
+      <button id="rateBtn" class="speed" aria-label="듣기 속도">1.0x</button>
+      <button id="loopBtn" class="toggle" aria-label="무한 반복">🔁 반복 OFF</button>
+      <button id="playAllBtn" class="speed" aria-label="전체 연속 듣기">▶ 전체</button>
+    </div>
+    <div id="sentences"></div>
+    <p class="hint-foot">한자를 누르면 훈음이 크게 나와요 · 🔊 버튼으로 듣기</p>
+  </section>
+
+  <section id="view-review" class="view" hidden>
+    <h2 class="view-title">⭐ 복습</h2>
+    <p class="sub">북마크한 문장과 한자를 모아 봅니다.</p>
+    <div id="reviewSentences"></div>
+    <h3 class="view-title" style="font-size:16px;margin-top:18px">한자 <span id="hzCount" class="sub"></span></h3>
+    <div id="reviewHanja" class="hzgrid"></div>
+  </section>
+
+  <section id="view-archive" class="view" hidden>
+    <h2 class="view-title">📅 아카이브</h2>
+    <p class="sub">지난 날짜의 5문장을 다시 봅니다.</p>
+    <ul id="archiveList" class="archive"></ul>
+  </section>
+</main>
+
+<nav class="tabbar">
+  <button class="tab active" data-view="study">📖 오늘 학습</button>
+  <button class="tab" data-view="review">⭐ 복습</button>
+  <button class="tab" data-view="archive">📅 아카이브</button>
+</nav>
+
+<div id="sheet" class="sheet-wrap" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="한자 훈음">
+    <button class="sheet-close" data-close aria-label="닫기">✕</button>
+    <div class="sheet-char" id="sheetChar"></div>
+    <div class="sheet-hun" id="sheetHun"></div>
+    <div class="sheet-chips" id="sheetChips"></div>
+    <p class="sheet-note" id="sheetNote"></p>
+    <button class="bookbtn" id="sheetBook">⭐ 이 한자 북마크</button>
+  </div>
+</div>
+
+<script id="app-data" type="application/json">{"schema":1,"generated_at":"2026-12-06T05:52:05+09:00","generated_at_label":"2026-12-06 05:52 KST","site_title":"비즈니스 3개국어","categories":["회의","협상","일정 조율","보고/이메일","출장"],"dates":["2026-12-03","2026-12-04","2026-12-05","2026-12-06"],"lessons":{"2026-12-03":{"date":"2026-12-03","theme":"첫날 — 일정 변경부터 호텔 추천까지","sentences":[{"id":"2026-12-03-1","category":"일정 조율","en":"Would it be possible to move our meeting to Thursday afternoon?","zh":"能不能把我们的会议改到周四下午？","pinyin":"Néng bu néng bǎ wǒmen de huìyì gǎi dào zhōusì xiàwǔ?","ja":"会議[かいぎ]を木曜日[もくようび]の午後[ごご]に変更[へんこう]していただけますか。","ko":"회의를 목요일 오후로 옮길 수 있을까요?","tip":"Would it be possible to ~? 는 상대에게 부담 없이 일정 변경을 요청하는 가장 정중한 틀입니다."},{"id":"2026-12-03-2","category":"회의","en":"Let me summarize the key points before we wrap up today's meeting.","zh":"在结束今天的会议之前，我先总结一下要点。","pinyin":"Zài jiéshù jīntiān de huìyì zhīqián, wǒ xiān zǒngjié yīxià yàodiǎn.","ja":"本日[ほんじつ]の会議[かいぎ]を終[お]える前[まえ]に、要点[ようてん]をまとめさせていただきます。","ko":"오늘 회의를 마치기 전에 핵심 사항을 정리해 드리겠습니다.","tip":"まとめさせていただきます는 겸양형으로, 회의 마무리 정리를 맡을 때 쓰는 정중한 표현입니다."},{"id":"2026-12-03-3","category":"협상","en":"We're willing to be flexible on the delivery date if the price stays the same.","zh":"如果价格保持不变，我们愿意在交货日期上灵活一些。","pinyin":"Rúguǒ jiàgé bǎochí bùbiàn, wǒmen yuànyì zài jiāohuò rìqī shang línghuó yīxiē.","ja":"価格[かかく]が変[か]わらなければ、納期[のうき]については柔軟[じゅうなん]に対応[たいおう]いたします。","ko":"가격이 그대로라면 납기에는 유연하게 대응하겠습니다.","tip":"be flexible on ~ ↔ 柔軟に対応する: 가격은 지키고 납기는 양보한다는 협상 카드로 자주 씁니다."},{"id":"2026-12-03-4","category":"보고/이메일","en":"I've attached the revised proposal and highlighted the changes in yellow.","zh":"我附上了修改后的提案，并用黄色标出了改动的地方。","pinyin":"Wǒ fùshàng le xiūgǎi hòu de tí'àn, bìng yòng huángsè biāochū le gǎidòng de dìfang.","ja":"修正版[しゅうせいばん]の提案書[ていあんしょ]を添付[てんぷ]し、変更点[へんこうてん]を黄色[きいろ]でハイライトしました。","ko":"수정된 제안서를 첨부했고, 변경 사항은 노란색으로 표시했습니다.","tip":"이메일 첫 줄은 I've attached ~로 시작하면 첨부 누락 사고를 줄일 수 있습니다."},{"id":"2026-12-03-5","category":"출장","en":"Could you recommend a hotel near the client's office for my trip next week?","zh":"你能为下周的出差推荐一家离客户办公室近的酒店吗？","pinyin":"Nǐ néng wèi xiàzhōu de chūchāi tuījiàn yī jiā lí kèhù bàngōngshì jìn de jiǔdiàn ma?","ja":"来週[らいしゅう]の出張[しゅっちょう]で、取引先[とりひきさき]のオフィスに近[ちか]いホテルを紹介[しょうかい]していただけますか。","ko":"다음 주 출장 때 거래처 사무실에서 가까운 호텔을 추천해 주실 수 있나요?","tip":"호텔 추천을 부탁할 때는 駅から徒歩5分처럼 조건을 붙이면 원하는 답을 빨리 받습니다."}]},"2026-12-04":{"date":"2026-12-04","theme":"방문 일정 잡기부터 단가·진행 공유까지","sentences":[{"id":"2026-12-04-1","category":"일정 조율","en":"Could we set up a brief call next Tuesday morning to confirm the visit schedule?","zh":"我们下周二上午能简短通话确认一下访问日程吗？","pinyin":"Wǒmen xià zhōu'èr shàngwǔ néng jiǎnduǎn tōnghuà quèrèn yīxià fǎngwèn rìchéng ma?","ja":"来週[らいしゅう]の火曜日[かようび]の午前中[ごぜんちゅう]に、訪問[ほうもん]日程[にってい]を確認[かくにん]する短[みじか]いお電話[でんわ]は可能[かのう]でしょうか。","ko":"다음 주 화요일 오전에 방문 일정을 확인하는 짧은 통화가 가능할까요?","tip":"set up a brief call는 '잠깐 통화 일정을 잡다'로, 회의 전 사전 조율할 때 자주 씁니다."},{"id":"2026-12-04-2","category":"회의","en":"I agree with the overall direction, though I'd like to revisit the timeline.","zh":"我同意整体方向，不过我想再讨论一下时间表。","pinyin":"Wǒ tóngyì zhěngtǐ fāngxiàng, bùguò wǒ xiǎng zài tǎolùn yīxià shíjiānbiǎo.","ja":"全体[ぜんたい]の方向性[ほうこうせい]には賛成[さんせい]ですが、スケジュールについては再度[さいど]検討[けんとう]したいです。","ko":"전체 방향에는 동의하지만, 일정은 다시 한번 짚어 보고 싶습니다.","tip":"전체에 찬성한 뒤 though / 不过 / ですが 로 한 부분만 짚으면 회의 분위기가 부드러워집니다."},{"id":"2026-12-04-3","category":"협상","en":"If we increase our order volume, could you offer a better unit price?","zh":"如果我们增加订购数量，您能给一个更优惠的单价吗？","pinyin":"Rúguǒ wǒmen zēngjiā dìnggòu shùliàng, nín néng gěi yī gè gèng yōuhuì de dānjià ma?","ja":"発注[はっちゅう]数量[すうりょう]を増[ふ]やした場合[ばあい]、単価[たんか]をもう少[すこ]し下[さ]げていただけますか。","ko":"발주 수량을 늘리면 단가를 조금 더 낮춰 주실 수 있나요?","tip":"단가 협상에서는 '깎아 달라'보다 물량 증가(increase order volume)를 조건으로 거는 게 효과적입니다."},{"id":"2026-12-04-4","category":"보고/이메일","en":"Everything is currently on track, and I'll share an update by Friday.","zh":"目前一切进展顺利，我会在周五前分享最新进展。","pinyin":"Mùqián yīqiè jìnzhǎn shùnlì, wǒ huì zài zhōuwǔ qián fēnxiǎng zuìxīn jìnzhǎn.","ja":"現在[げんざい]のところ順調[じゅんちょう]に進[すす]んでおり、金曜日[きんようび]までに進捗[しんちょく]を共有[きょうゆう]いたします。","ko":"현재까지는 순조롭게 진행 중이며, 금요일까지 진행 상황을 공유드리겠습니다.","tip":"on track ↔ 进展顺利 ↔ 順調に進む: 중간 보고에서 '문제없이 진행 중'을 알릴 때 가장 깔끔한 표현입니다."},{"id":"2026-12-04-5","category":"출장","en":"I'll be arriving at Haneda Airport around 2 p.m. and heading straight to your office.","zh":"我下午两点左右到羽田机场，然后直接去贵公司。","pinyin":"Wǒ xiàwǔ liǎngdiǎn zuǒyòu dào Yǔtián jīchǎng, ránhòu zhíjiē qù guì gōngsī.","ja":"午後[ごご]2時頃[じごろ]に羽田[はねだ]空港[くうこう]に到着[とうちゃく]し、そのまま御社[おんしゃ]へ伺[うかが]います。","ko":"오후 2시쯤 하네다 공항에 도착해 바로 귀사로 찾아뵙겠습니다.","tip":"일본어에서 말할 때는 貴社(きしゃ) 대신 御社(おんしゃ)를, '가다' 대신 겸양어 伺(うかが)います를 씁니다."}]},"2026-12-05":{"date":"2026-12-05","theme":"일이 틀어졌을 때 — 지연 보고·대안 제시·일정 재조율","sentences":[{"id":"2026-12-05-1","category":"회의","en":"Before we decide, could we hear the concerns from the operations team?","zh":"在决定之前，我们能听听运营团队的顾虑吗？","pinyin":"Zài juédìng zhīqián, wǒmen néng tīngtīng yùnyíng tuánduì de gùlǜ ma?","ja":"決[き]める前[まえ]に、運用[うんよう]チームの懸念[けんねん]を聞[き]かせていただけますか。","ko":"결정하기 전에 운영팀의 우려를 들어볼 수 있을까요?","tip":"결정 직전에 반대가 아니라 확인으로 꺼내는 틀입니다. before we decide, could we hear the concerns of ~"},{"id":"2026-12-05-2","category":"협상","en":"We can accept the higher price if you shorten the lead time by two weeks.","zh":"如果您能把交货期缩短两周，我们可以接受更高的价格。","pinyin":"Rúguǒ nín néng bǎ jiāohuòqī suōduǎn liǎng zhōu, wǒmen kěyǐ jiēshòu gèng gāo de jiàgé.","ja":"納期[のうき]を二週間[にしゅうかん]短縮[たんしゅく]していただけるなら、価格[かかく]が上[あ]がっても構[かま]いません。","ko":"납기를 2주 단축해 주신다면 가격이 올라도 괜찮습니다.","tip":"가격 인상과 납기 단축을 맞바꾸는 조건부 수락입니다. if you ~, we can accept ~ 로 조건을 먼저 둡니다."},{"id":"2026-12-05-3","category":"일정 조율","en":"Since the client moved the deadline up, can we bring Friday's review forward to Wednesday?","zh":"客户把截止日期提前了，我们能把周五的评审提前到周三吗？","pinyin":"Kèhù bǎ jiézhǐ rìqī tíqián le, wǒmen néng bǎ zhōuwǔ de píngshěn tíqián dào zhōusān ma?","ja":"顧客[こきゃく]が締[し]め切[き]りを前倒[まえだお]ししたので、金曜日[きんようび]のレビューを水曜日[すいようび]に繰[く]り上[あ]げられますか。","ko":"고객사가 마감을 앞당겨서, 금요일 리뷰를 수요일로 당길 수 있을까요?","tip":"move up / 提前 / 前倒し는 '앞당기다', push back은 '미루다'입니다. 방향을 헷갈리면 일정이 뒤집힙니다."},{"id":"2026-12-05-4","category":"보고/이메일","en":"I'd like to flag a delay in the shipment and outline two options for catching up.","zh":"我想先说明一下出货延迟，并提出两个补救方案。","pinyin":"Wǒ xiǎng xiān shuōmíng yīxià chūhuò yánchí, bìng tíchū liǎng gè bǔjiù fāng'àn.","ja":"出荷[しゅっか]が遅[おく]れている点[てん]をお伝[つた]えし、巻[ま]き返[かえ]すための案[あん]を二[ふた]つご提案[ていあん]します。","ko":"출하가 지연되고 있는 점을 알리고, 만회할 방안 두 가지를 제안드리겠습니다.","tip":"flag a delay는 '문제를 먼저 꺼내다'는 뜻입니다. 나쁜 소식일수록 문제와 대안을 한 문장에 담습니다."},{"id":"2026-12-05-5","category":"출장","en":"My flight was canceled, so I'll take the first train tomorrow and join today's meeting online.","zh":"我的航班取消了，所以我明天坐早班火车过去，今天的会议我线上参加。","pinyin":"Wǒ de hángbān qǔxiāo le, suǒyǐ wǒ míngtiān zuò zǎobān huǒchē guòqù, jīntiān de huìyì wǒ xiànshàng cānjiā.","ja":"飛行機[ひこうき]が欠航[けっこう]になったため、明日[あした]の始発[しはつ]で向[む]かい、本日[ほんじつ]の会議[かいぎ]はオンラインで参加[さんか]します。","ko":"항공편이 결항되어 내일 첫차로 출발하고, 오늘 회의는 온라인으로 참석하겠습니다.","tip":"欠航는 결항, 遅延는 지연입니다. 출장 중 일정이 틀어지면 상황과 대안을 한 번에 말하는 것이 기본입니다."}]},"2026-12-06":{"date":"2026-12-06","theme":"계약·결제·후속 정리 — 역할 분담부터 경비 정산까지","sentences":[{"id":"2026-12-06-1","category":"회의","en":"Before we move to the next phase, let's clarify each team's responsibilities.","zh":"在进入下一阶段之前，我们先明确一下各个团队的职责。","pinyin":"Zài jìnrù xià yī jiēduàn zhīqián, wǒmen xiān míngquè yīxià gège tuánduì de zhízé.","ja":"次[つぎ]のフェーズに進[すす]む前[まえ]に、各[かく]チームの担当[たんとう]範囲[はんい]を明確[めいかく]にしておきましょう。","ko":"다음 단계로 넘어가기 전에 각 팀의 담당 범위를 분명히 정해 둡시다.","tip":"clarify responsibilities ↔ 明确职责 ↔ 担当範囲を明確にする: 회의 끝에 역할이 붕 뜨지 않게 못 박을 때 씁니다."},{"id":"2026-12-06-2","category":"협상","en":"For the initial order, could we do 30% upfront and the balance upon delivery?","zh":"首批订单我们可以先付三成定金，交货后再付尾款吗？","pinyin":"Shǒupī dìngdān wǒmen kěyǐ xiān fù sān chéng dìngjīn, jiāohuò hòu zài fù wěikuǎn ma?","ja":"初回[しょかい]の発注[はっちゅう]は、前金[まえきん]三割[さんわり]・納品後[のうひんご]に残金[ざんきん]という条件[じょうけん]で進[すす]められますか。","ko":"초기 물량은 계약 시 30% 선금, 납품 후 잔금 조건으로 진행할 수 있을까요?","tip":"upfront / 定金 / 前金은 '선금', balance / 尾款 / 残金은 '잔금'입니다. 단가 외에 결제 조건도 중요한 협상 카드입니다."},{"id":"2026-12-06-3","category":"일정 조율","en":"Please let me know two or three time slots that work for you next week, and I'll schedule accordingly.","zh":"请告诉我您下周方便的几个时间段，我来相应安排。","pinyin":"Qǐng gàosu wǒ nín xiàzhōu fāngbiàn de jǐ gè shíjiānduàn, wǒ lái xiāngyìng ānpái.","ja":"来週[らいしゅう]のご都合[つごう]の良[よ]い時間帯[じかんたい]をいくつか教[おし]えていただければ、合[あ]わせて調整[ちょうせい]いたします。","ko":"다음 주 중으로 편하신 시간대 두세 개만 알려 주시면 그에 맞춰 잡겠습니다.","tip":"time slots that work for you ↔ 方便的时间段 ↔ ご都合の良い時間帯: 선택지를 열어 두고 일정을 맞출 때 자연스럽습니다."},{"id":"2026-12-06-4","category":"보고/이메일","en":"Here is a summary of today's discussion along with the action items.","zh":"以下是今天讨论的纪要以及后续跟进事项。","pinyin":"Yǐxià shì jīntiān tǎolùn de jìyào yǐjí hòuxù gēnjìn shìxiàng.","ja":"本日[ほんじつ]の打[う]ち合[あ]わせの議事録[ぎじろく]と、今後[こんご]の対応[たいおう]事項[じこう]をお送[おく]りします。","ko":"오늘 논의한 내용의 요약과 후속 업무 목록을 정리해 보내드립니다.","tip":"action items ↔ 跟进事项 ↔ 対応事項: 회의 후 메일은 요약보다 '누가 무엇을 할지'가 먼저 보이게 씁니다."},{"id":"2026-12-06-5","category":"출장","en":"By when do I need to submit the receipts for my business trip expense report?","zh":"出差报销的发票最晚需要什么时候提交？","pinyin":"Chūchāi bàoxiāo de fāpiào zuìwǎn xūyào shénme shíhou tíjiāo?","ja":"出張[しゅっちょう]の経費[けいひ]精算[せいさん]について、領収書[りょうしゅうしょ]はいつまでに提出[ていしゅつ]すればよいでしょうか。","ko":"출장 경비 정산을 위해 영수증은 언제까지 제출해야 하나요?","tip":"expense report ↔ 报销 ↔ 経費精算: 출장 복귀 직후 마감 기한을 확인해 두면 영수증 누락을 막을 수 있습니다."}]}},"hanja":{"一":{"trad":"一","gloss":"한","reading":"일","pinyin":["yī"],"ja_on":[],"ja_kun":[]},"三":{"trad":"三","gloss":"삼","reading":"삼","pinyin":["sān"],"ja_on":["さん"],"ja_kun":[]},"上":{"trad":"上","gloss":"위","reading":"상","pinyin":["shàng"],"ja_on":["じょう"],"ja_kun":["うえ","あ(げる)"]},"下":{"trad":"下","gloss":"아래","reading":"하","pinyin":["xià"],"ja_on":["か","げ"],"ja_kun":["した","さ(げる)","くだ(さる)"]},"不":{"trad":"不","gloss":"아니","reading":"불","pinyin":["bù"],"ja_on":[],"ja_kun":[]},"两":{"trad":"兩","gloss":"두","reading":"량","pinyin":["liǎng"],"ja_on":["りょう"],"ja_kun":[]},"个":{"trad":"個","gloss":"낱","reading":"개","pinyin":["gè"],"ja_on":["こ"],"ja_kun":[]},"中":{"trad":"中","gloss":"가운데","reading":"중","pinyin":["zhōng"],"ja_on":["ちゅう"],"ja_kun":["なか"]},"为":{"trad":"爲","gloss":"할","reading":"위","pinyin":["wèi"],"ja_on":[],"ja_kun":[]},"么":{"trad":"麼","gloss":"어찌","reading":"마","pinyin":["me"],"ja_on":[],"ja_kun":[]},"之":{"trad":"之","gloss":"갈","reading":"지","pinyin":["zhī"],"ja_on":[],"ja_kun":[]},"了":{"trad":"了","gloss":"마칠","reading":"료","pinyin":["le"],"ja_on":[],"ja_kun":[],"note":"문장 끝 완료 조사로 쓰이면 가볍게 'le'."},"事":{"trad":"事","gloss":"일","reading":"사","pinyin":["shì"],"ja_on":["じ","ず"],"ja_kun":["こと"]},"二":{"trad":"二","gloss":"두","reading":"이","pinyin":["èr"],"ja_on":["に"],"ja_kun":["ふた(つ)"]},"五":{"trad":"五","gloss":"다섯","reading":"오","pinyin":["wǔ"],"ja_on":["ご"],"ja_kun":["いつ(つ)"]},"些":{"trad":"些","gloss":"적을","reading":"사","pinyin":["xiē"],"ja_on":[],"ja_kun":[]},"交":{"trad":"交","gloss":"사귈","reading":"교","pinyin":["jiāo"],"ja_on":[],"ja_kun":[]},"享":{"trad":"享","gloss":"누릴","reading":"향","pinyin":["xiǎng"],"ja_on":["きょう"],"ja_kun":[]},"什":{"trad":"什","gloss":"열 사람","reading":"십","pinyin":["shén","shí"],"ja_on":["じゅう"],"ja_kun":[]},"今":{"trad":"今","gloss":"이제","reading":"금","pinyin":["jīn"],"ja_on":["こん","きん"],"ja_kun":["いま"]},"介":{"trad":"介","gloss":"끼일","reading":"개","pinyin":["jiè"],"ja_on":["かい"],"ja_kun":[]},"付":{"trad":"付","gloss":"줄","reading":"부","pinyin":["fù"],"ja_on":["ふ"],"ja_kun":["つ(く)"]},"以":{"trad":"以","gloss":"써","reading":"이","pinyin":["yǐ"],"ja_on":["い"],"ja_kun":["もっ(て)"]},"们":{"trad":"們","gloss":"무리","reading":"문","pinyin":["men"],"ja_on":[],"ja_kun":[]},"件":{"trad":"件","gloss":"사건","reading":"건","pinyin":["jiàn"],"ja_on":["けん"],"ja_kun":[]},"价":{"trad":"價","gloss":"값","reading":"가","pinyin":["jià"],"ja_on":[],"ja_kun":[]},"优":{"trad":"優","gloss":"넉넉할","reading":"우","pinyin":["yōu"],"ja_on":["ゆう"],"ja_kun":["やさ(しい)"]},"会":{"trad":"會","gloss":"모일","reading":"회","pinyin":["huì"],"ja_on":["かい","え"],"ja_kun":[]},"伝":{"trad":"傳","gloss":"전할","reading":"전","pinyin":["chuán"],"ja_on":["でん"],"ja_kun":["つた(わる)"]},"伺":{"trad":"伺","gloss":"엿볼","reading":"사","pinyin":["cì"],"ja_on":["し"],"ja_kun":["うかが(う)"]},"体":{"trad":"體","gloss":"몸","reading":"체","pinyin":["tǐ"],"ja_on":["たい","てい"],"ja_kun":["からだ"]},"你":{"trad":"你","gloss":"너","reading":"니","pinyin":["nǐ"],"ja_on":[],"ja_kun":[]},"価":{"trad":"價","gloss":"값","reading":"가","pinyin":[],"ja_on":["か"],"ja_kun":[],"note":"일본 신자체. 중국어 간체자는 价(價)."},"便":{"trad":"便","gloss":"편할","reading":"편","pinyin":["biàn","pián"],"ja_on":["べん","びん"],"ja_kun":["たよ(り)"]},"保":{"trad":"保","gloss":"지킬","reading":"보","pinyin":["bǎo"],"ja_on":[],"ja_kun":[]},"修":{"trad":"修","gloss":"닦을","reading":"수","pinyin":["xiū"],"ja_on":["しゅう","しゅ"],"ja_kun":["おさ(める)"]},"倒":{"trad":"倒","gloss":"넘어질","reading":"도","pinyin":["dǎo"],"ja_on":["とう"],"ja_kun":["たお(れる)"]},"候":{"trad":"候","gloss":"기후","reading":"후","pinyin":["hòu"],"ja_on":["こう"],"ja_kun":["そうろう"]},"先":{"trad":"先","gloss":"먼저","reading":"선","pinyin":["xiān"],"ja_on":["せん"],"ja_kun":["さき"]},"入":{"trad":"入","gloss":"들","reading":"입","pinyin":["rù"],"ja_on":["にゅう"],"ja_kun":["い(る)","はい(る)"]},"全":{"trad":"全","gloss":"온전할","reading":"전","pinyin":["quán"],"ja_on":["ぜん"],"ja_kun":["まった(く)","すべ(て)"]},"公":{"trad":"公","gloss":"공평할","reading":"공","pinyin":["gōng"],"ja_on":["こう"],"ja_kun":["おおやけ"]},"共":{"trad":"共","gloss":"함께","reading":"공","pinyin":["gòng"],"ja_on":["きょう"],"ja_kun":["とも"]},"再":{"trad":"再","gloss":"두","reading":"재","pinyin":["zài"],"ja_on":["さい"],"ja_kun":["ふたた(び)"]},"决":{"trad":"決","gloss":"결단할","reading":"결","pinyin":["jué"],"ja_on":["けつ"],"ja_kun":["き(める)"]},"几":{"trad":"幾","gloss":"몇","reading":"기","pinyin":["jǐ","jī"],"ja_on":[],"ja_kun":[]},"出":{"trad":"出","gloss":"날","reading":"출","pinyin":["chū"],"ja_on":["しゅつ"],"ja_kun":["で(る)","だ(す)"]},"分":{"trad":"分","gloss":"나눌","reading":"분","pinyin":["fēn","fèn"],"ja_on":["ぶん","ふん"],"ja_kun":["わ(ける)"]},"切":{"trad":"切","gloss":"끊을","reading":"절","pinyin":["qiē","qiè"],"ja_on":["せつ"],"ja_kun":["き(る)"]},"初":{"trad":"初","gloss":"처음","reading":"초","pinyin":["chū"],"ja_on":["しょ"],"ja_kun":["はじ(め)","はつ"]},"利":{"trad":"利","gloss":"이로울","reading":"리","pinyin":["lì"],"ja_on":["り"],"ja_kun":["き(く)"]},"到":{"trad":"到","gloss":"이를","reading":"도","pinyin":["dào"],"ja_on":["とう"],"ja_kun":["いた(る)"]},"前":{"trad":"前","gloss":"앞","reading":"전","pinyin":["qián"],"ja_on":["ぜん"],"ja_kun":["まえ"]},"割":{"trad":"割","gloss":"벨","reading":"할","pinyin":["gē"],"ja_on":["かつ"],"ja_kun":["わ(る)","わり"]},"办":{"trad":"辦","gloss":"처리할","reading":"판","pinyin":["bàn"],"ja_on":[],"ja_kun":[]},"加":{"trad":"加","gloss":"더할","reading":"가","pinyin":["jiā"],"ja_on":["か"],"ja_kun":["くわ(える)"]},"动":{"trad":"動","gloss":"움직일","reading":"동","pinyin":["dòng"],"ja_on":[],"ja_kun":[]},"午":{"trad":"午","gloss":"낮","reading":"오","pinyin":["wǔ"],"ja_on":["ご"],"ja_kun":[]},"单":{"trad":"單","gloss":"홑","reading":"단","pinyin":["dān"],"ja_on":["たん"],"ja_kun":[]},"単":{"trad":"單","gloss":"홑","reading":"단","pinyin":["dān"],"ja_on":["たん"],"ja_kun":[]},"去":{"trad":"去","gloss":"갈","reading":"거","pinyin":["qù"],"ja_on":["きょ","こ"],"ja_kun":["さ(る)"]},"参":{"trad":"參","gloss":"참여할","reading":"참","pinyin":["cān"],"ja_on":["さん"],"ja_kun":["まい(る)"]},"及":{"trad":"及","gloss":"미칠","reading":"급","pinyin":["jí"],"ja_on":["きゅう"],"ja_kun":["およ(ぶ)"]},"収":{"trad":"收","gloss":"거둘","reading":"수","pinyin":["shōu"],"ja_on":["しゅう"],"ja_kun":["おさ(める)"]},"发":{"trad":"發","gloss":"필","reading":"발","pinyin":["fā","fà"],"ja_on":[],"ja_kun":[]},"取":{"trad":"取","gloss":"가질","reading":"취","pinyin":["qǔ"],"ja_on":["しゅ"],"ja_kun":["と(る)"]},"受":{"trad":"受","gloss":"받을","reading":"수","pinyin":["shòu"],"ja_on":["じゅ"],"ja_kun":["う(ける)"]},"变":{"trad":"變","gloss":"변할","reading":"변","pinyin":["biàn"],"ja_on":[],"ja_kun":[]},"可":{"trad":"可","gloss":"옳을","reading":"가","pinyin":["kě"],"ja_on":["か"],"ja_kun":[]},"右":{"trad":"右","gloss":"오른","reading":"우","pinyin":["yòu"],"ja_on":["う","ゆう"],"ja_kun":["みぎ"]},"司":{"trad":"司","gloss":"맡을","reading":"사","pinyin":["sī"],"ja_on":["し"],"ja_kun":[]},"各":{"trad":"各","gloss":"각각","reading":"각","pinyin":["gè"],"ja_on":["かく"],"ja_kun":["おのおの"]},"合":{"trad":"合","gloss":"합할","reading":"합","pinyin":["hé"],"ja_on":["ごう","がっ"],"ja_kun":["あ(う)"]},"同":{"trad":"同","gloss":"한가지","reading":"동","pinyin":["tóng"],"ja_on":["どう"],"ja_kun":["おな(じ)"]},"后":{"trad":"後","gloss":"뒤","reading":"후","pinyin":["hòu"],"ja_on":[],"ja_kun":[]},"向":{"trad":"向","gloss":"향할","reading":"향","pinyin":["xiàng"],"ja_on":["こう"],"ja_kun":["む(く)"]},"吗":{"trad":"嗎","gloss":"어조사","reading":"마","pinyin":["ma"],"ja_on":[],"ja_kun":[],"note":"의문문을 만드는 문장 끝 조사."},"听":{"trad":"聽","gloss":"들을","reading":"청","pinyin":["tīng"],"ja_on":["ちょう"],"ja_kun":["き(く)"]},"告":{"trad":"告","gloss":"고할","reading":"고","pinyin":["gào"],"ja_on":["こく"],"ja_kun":["つ(げる)"]},"周":{"trad":"週","gloss":"두루","reading":"주","pinyin":["zhōu"],"ja_on":[],"ja_kun":[],"note":"요일·주(週)의 뜻일 때 번체자는 週."},"品":{"trad":"品","gloss":"물건","reading":"품","pinyin":["pǐn"],"ja_on":["ひん"],"ja_kun":["しな"]},"問":{"trad":"問","gloss":"물을","reading":"문","pinyin":["wèn"],"ja_on":["もん"],"ja_kun":["と(う)"]},"四":{"trad":"四","gloss":"넉","reading":"사","pinyin":["sì"],"ja_on":[],"ja_kun":[]},"回":{"trad":"回","gloss":"돌아올","reading":"회","pinyin":["huí"],"ja_on":["かい"],"ja_kun":["まわ(る)"]},"团":{"trad":"團","gloss":"둥글","reading":"단","pinyin":["tuán"],"ja_on":["だん"],"ja_kun":[]},"囲":{"trad":"圍","gloss":"에워쌀","reading":"위","pinyin":["wéi"],"ja_on":["い"],"ja_kun":["かこ(む)"]},"在":{"trad":"在","gloss":"있을","reading":"재","pinyin":["zài"],"ja_on":["ざい"],"ja_kun":["あ(る)"]},"地":{"trad":"地","gloss":"땅","reading":"지","pinyin":["dì"],"ja_on":[],"ja_kun":[]},"场":{"trad":"場","gloss":"마당","reading":"장","pinyin":["chǎng"],"ja_on":["じょう"],"ja_kun":["ば"]},"坐":{"trad":"坐","gloss":"앉을","reading":"좌","pinyin":["zuò"],"ja_on":["ざ"],"ja_kun":["すわ(る)"]},"場":{"trad":"場","gloss":"마당","reading":"장","pinyin":["chǎng"],"ja_on":["じょう"],"ja_kun":["ば"]},"増":{"trad":"增","gloss":"더할","reading":"증","pinyin":["zēng"],"ja_on":["ぞう"],"ja_kun":["ふ(やす)"]},"增":{"trad":"增","gloss":"더할","reading":"증","pinyin":["zēng"],"ja_on":["ぞう"],"ja_kun":["ふ(やす)"]},"変":{"trad":"變","gloss":"변할","reading":"변","pinyin":[],"ja_on":["へん"],"ja_kun":["か(わる)"],"note":"일본 신자체. 중국어 간체자는 变(變)."},"天":{"trad":"天","gloss":"하늘","reading":"천","pinyin":["tiān"],"ja_on":[],"ja_kun":[]},"如":{"trad":"如","gloss":"같을","reading":"여","pinyin":["rú"],"ja_on":[],"ja_kun":[]},"始":{"trad":"始","gloss":"비로소","reading":"시","pinyin":["shǐ"],"ja_on":["し"],"ja_kun":["はじ(める)"]},"安":{"trad":"安","gloss":"편안할","reading":"안","pinyin":["ān"],"ja_on":["あん"],"ja_kun":["やす(い)"]},"定":{"trad":"定","gloss":"정할","reading":"정","pinyin":["dìng"],"ja_on":["てい","じょう"],"ja_kun":["さだ(める)"]},"审":{"trad":"審","gloss":"살필","reading":"심","pinyin":["shěn"],"ja_on":["しん"],"ja_kun":[]},"客":{"trad":"客","gloss":"손","reading":"객","pinyin":["kè"],"ja_on":["きゃく"],"ja_kun":[]},"室":{"trad":"室","gloss":"집","reading":"실","pinyin":["shì"],"ja_on":["しつ"],"ja_kun":[]},"家":{"trad":"家","gloss":"집","reading":"가","pinyin":["jiā"],"ja_on":["か"],"ja_kun":["いえ","や"]},"対":{"trad":"對","gloss":"대할","reading":"대","pinyin":[],"ja_on":["たい","つい"],"ja_kun":[],"note":"일본 신자체. 중국어 간체자는 对(對)."},"少":{"trad":"少","gloss":"적을","reading":"소","pinyin":["shǎo","shào"],"ja_on":["しょう"],"ja_kun":["すこ(し)","すく(ない)"]},"尾":{"trad":"尾","gloss":"꼬리","reading":"미","pinyin":["wěi"],"ja_on":["び"],"ja_kun":["お"]},"展":{"trad":"展","gloss":"펼","reading":"전","pinyin":["zhǎn"],"ja_on":["てん"],"ja_kun":[]},"左":{"trad":"左","gloss":"왼","reading":"좌","pinyin":["zuǒ"],"ja_on":["さ"],"ja_kun":["ひだり"]},"差":{"trad":"差","gloss":"다를","reading":"차","pinyin":["chāi"],"ja_on":[],"ja_kun":[],"note":"出差(chūchāi)는 '출장'. chà/chā로도 읽음."},"巻":{"trad":"卷","gloss":"책","reading":"권","pinyin":["juǎn"],"ja_on":["かん"],"ja_kun":["ま(く)"]},"帯":{"trad":"帶","gloss":"띠","reading":"대","pinyin":["dài"],"ja_on":["たい"],"ja_kun":["お(びる)","おび"]},"并":{"trad":"並","gloss":"아우를","reading":"병","pinyin":["bìng"],"ja_on":[],"ja_kun":[]},"应":{"trad":"應","gloss":"응할","reading":"응","pinyin":["yìng","yīng"],"ja_on":[],"ja_kun":[]},"店":{"trad":"店","gloss":"가게","reading":"점","pinyin":["diàn"],"ja_on":["てん"],"ja_kun":[]},"度":{"trad":"度","gloss":"법도","reading":"도","pinyin":["dù"],"ja_on":["ど"],"ja_kun":["たび"]},"延":{"trad":"延","gloss":"늘일","reading":"연","pinyin":["yán"],"ja_on":["えん"],"ja_kun":["の(びる)"]},"引":{"trad":"引","gloss":"끌","reading":"인","pinyin":["yǐn"],"ja_on":["いん"],"ja_kun":["ひ(く)"]},"張":{"trad":"張","gloss":"베풀","reading":"장","pinyin":["zhāng"],"ja_on":["ちょう"],"ja_kun":["は(る)"]},"当":{"trad":"當","gloss":"마땅할","reading":"당","pinyin":["dāng","dàng"],"ja_on":["とう"],"ja_kun":["あ(たる)"]},"後":{"trad":"後","gloss":"뒤","reading":"후","pinyin":["hòu"],"ja_on":["ご","こう"],"ja_kun":["あと","うし(ろ)"]},"御":{"trad":"御","gloss":"어거할","reading":"어","pinyin":["yù"],"ja_on":["ぎょ","ご","おん"],"ja_kun":[]},"応":{"trad":"應","gloss":"응할","reading":"응","pinyin":[],"ja_on":["おう"],"ja_kun":[],"note":"일본 신자체. 중국어 간체자는 应(應)."},"念":{"trad":"念","gloss":"생각","reading":"념","pinyin":["niàn"],"ja_on":["ねん"],"ja_kun":[]},"性":{"trad":"性","gloss":"성품","reading":"성","pinyin":["xìng"],"ja_on":["せい","しょう"],"ja_kun":[]},"总":{"trad":"總","gloss":"다","reading":"총","pinyin":["zǒng"],"ja_on":[],"ja_kun":[]},"您":{"trad":"您","gloss":"당신","reading":"님","pinyin":["nín"],"ja_on":[],"ja_kun":[]},"惠":{"trad":"惠","gloss":"은혜","reading":"혜","pinyin":["huì"],"ja_on":["けい","え"],"ja_kun":["めぐ(む)"]},"想":{"trad":"想","gloss":"생각","reading":"상","pinyin":["xiǎng"],"ja_on":["そう"],"ja_kun":[]},"意":{"trad":"意","gloss":"뜻","reading":"의","pinyin":["yì"],"ja_on":["い"],"ja_kun":[]},"愿":{"trad":"願","gloss":"원할","reading":"원","pinyin":["yuàn"],"ja_on":[],"ja_kun":[]},"懸":{"trad":"懸","gloss":"매달","reading":"현","pinyin":["xuán"],"ja_on":["けん"],"ja_kun":["か(ける)"]},"成":{"trad":"成","gloss":"이룰","reading":"성","pinyin":["chéng"],"ja_on":["せい","じょう"],"ja_kun":["な(る)"]},"我":{"trad":"我","gloss":"나","reading":"아","pinyin":["wǒ"],"ja_on":[],"ja_kun":[]},"截":{"trad":"截","gloss":"끊을","reading":"절","pinyin":["jié"],"ja_on":["せつ"],"ja_kun":["た(つ)"]},"户":{"trad":"戶","gloss":"지게","reading":"호","pinyin":["hù"],"ja_on":[],"ja_kun":[]},"所":{"trad":"所","gloss":"바","reading":"소","pinyin":["suǒ"],"ja_on":["しょ"],"ja_kun":["ところ"]},"打":{"trad":"打","gloss":"칠","reading":"타","pinyin":["dǎ"],"ja_on":["だ"],"ja_kun":["う(つ)"]},"批":{"trad":"批","gloss":"비평할","reading":"비","pinyin":["pī"],"ja_on":["ひ"],"ja_kun":[]},"把":{"trad":"把","gloss":"잡을","reading":"파","pinyin":["bǎ"],"ja_on":[],"ja_kun":[],"note":"목적어를 앞으로 끌어내는 개사로도 씀."},"报":{"trad":"報","gloss":"갚을","reading":"보","pinyin":["bào"],"ja_on":[],"ja_kun":[]},"担":{"trad":"擔","gloss":"멜","reading":"담","pinyin":["dān","dàn"],"ja_on":["たん"],"ja_kun":["かつ(ぐ)","にな(う)"]},"持":{"trad":"持","gloss":"가질","reading":"지","pinyin":["chí"],"ja_on":["じ"],"ja_kun":[]},"捗":{"trad":"捗","gloss":"나아갈","reading":"척","pinyin":["zhì"],"ja_on":["ちょく"],"ja_kun":["はかど(る)"]},"排":{"trad":"排","gloss":"밀칠","reading":"배","pinyin":["pái"],"ja_on":["はい"],"ja_kun":[]},"接":{"trad":"接","gloss":"이을","reading":"접","pinyin":["jiē"],"ja_on":["せつ"],"ja_kun":["つ(ぐ)"]},"推":{"trad":"推","gloss":"밀","reading":"추","pinyin":["tuī"],"ja_on":["すい"],"ja_kun":[]},"提":{"trad":"提","gloss":"끌","reading":"제","pinyin":["tí"],"ja_on":["てい"],"ja_kun":["さ(げる)"]},"改":{"trad":"改","gloss":"고칠","reading":"개","pinyin":["gǎi"],"ja_on":[],"ja_kun":[]},"救":{"trad":"救","gloss":"구원할","reading":"구","pinyin":["jiù"],"ja_on":["きゅう"],"ja_kun":["すく(う)"]},"教":{"trad":"敎","gloss":"가르칠","reading":"교","pinyin":["jiào","jiāo"],"ja_on":["きょう"],"ja_kun":["おし(える)"]},"数":{"trad":"數","gloss":"셈","reading":"수","pinyin":["shù"],"ja_on":["すう"],"ja_kun":["かず"]},"整":{"trad":"整","gloss":"가지런할","reading":"정","pinyin":["zhěng"],"ja_on":["せい"],"ja_kun":["ととの(える)"]},"新":{"trad":"新","gloss":"새","reading":"신","pinyin":["xīn"],"ja_on":["しん"],"ja_kun":["あたら(しい)"]},"方":{"trad":"方","gloss":"모","reading":"방","pinyin":["fāng"],"ja_on":["ほう"],"ja_kun":[]},"日":{"trad":"日","gloss":"날","reading":"일","pinyin":["rì"],"ja_on":["にち","じつ"],"ja_kun":["ひ","か"]},"早":{"trad":"早","gloss":"일찍","reading":"조","pinyin":["zǎo"],"ja_on":["そう"],"ja_kun":["はや(い)"]},"时":{"trad":"時","gloss":"때","reading":"시","pinyin":["shí"],"ja_on":["じ"],"ja_kun":["とき"]},"明":{"trad":"明","gloss":"밝을","reading":"명","pinyin":["míng"],"ja_on":["めい","みょう"],"ja_kun":["あか(るい)","あ(ける)"]},"是":{"trad":"是","gloss":"이","reading":"시","pinyin":["shì"],"ja_on":["ぜ"],"ja_kun":[]},"時":{"trad":"時","gloss":"때","reading":"시","pinyin":["shí"],"ja_on":["じ"],"ja_kun":["とき"]},"晚":{"trad":"晩","gloss":"저녁","reading":"만","pinyin":["wǎn"],"ja_on":["ばん"],"ja_kun":[]},"曜":{"trad":"曜","gloss":"빛날","reading":"요","pinyin":["yào"],"ja_on":["よう"],"ja_kun":[]},"更":{"trad":"更","gloss":"고칠","reading":"경","pinyin":["gēng"],"ja_on":["こう"],"ja_kun":["さら"],"note":"変更(へんこう)에서는 'こう'."},"書":{"trad":"書","gloss":"글","reading":"서","pinyin":["shū"],"ja_on":["しょ"],"ja_kun":["か(く)"]},"最":{"trad":"最","gloss":"가장","reading":"최","pinyin":["zuì"],"ja_on":["さい"],"ja_kun":["もっと(も)"]},"有":{"trad":"有","gloss":"있을","reading":"유","pinyin":["yǒu"],"ja_on":["ゆう","う"],"ja_kun":["あ(る)"]},"期":{"trad":"期","gloss":"기약할","reading":"기","pinyin":["qī"],"ja_on":["き","ご"],"ja_kun":[]},"木":{"trad":"木","gloss":"나무","reading":"목","pinyin":["mù"],"ja_on":["もく","ぼく"],"ja_kun":["き"]},"本":{"trad":"本","gloss":"근본","reading":"본","pinyin":["běn"],"ja_on":["ほん"],"ja_kun":["もと"]},"机":{"trad":"機","gloss":"틀","reading":"기","pinyin":["jī"],"ja_on":["き"],"ja_kun":["はた"]},"束":{"trad":"束","gloss":"묶을","reading":"속","pinyin":["shù"],"ja_on":[],"ja_kun":[]},"条":{"trad":"條","gloss":"가지","reading":"조","pinyin":["tiáo"],"ja_on":["じょう"],"ja_kun":[]},"来":{"trad":"來","gloss":"올","reading":"래","pinyin":["lái"],"ja_on":["らい"],"ja_kun":["く(る)"]},"果":{"trad":"果","gloss":"실과","reading":"과","pinyin":["guǒ"],"ja_on":["か"],"ja_kun":[]},"柔":{"trad":"柔","gloss":"부드러울","reading":"유","pinyin":["róu"],"ja_on":["じゅう","にゅう"],"ja_kun":["やわ(らかい)"]},"标":{"trad":"標","gloss":"표","reading":"표","pinyin":["biāo"],"ja_on":[],"ja_kun":[]},"格":{"trad":"格","gloss":"격식","reading":"격","pinyin":["gé"],"ja_on":["かく","こう"],"ja_kun":[]},"案":{"trad":"案","gloss":"책상","reading":"안","pinyin":["àn"],"ja_on":["あん"],"ja_kun":[]},"検":{"trad":"檢","gloss":"검사할","reading":"검","pinyin":["jiǎn"],"ja_on":["けん"],"ja_kun":[]},"構":{"trad":"構","gloss":"얽을","reading":"구","pinyin":["gòu"],"ja_on":["こう"],"ja_kun":["かま(える)","かま(う)"]},"機":{"trad":"機","gloss":"틀","reading":"기","pinyin":["jī"],"ja_on":["き"],"ja_kun":["はた"]},"欠":{"trad":"欠","gloss":"하품","reading":"흠","pinyin":["qiàn"],"ja_on":["けつ"],"ja_kun":["か(ける)"]},"次":{"trad":"次","gloss":"버금","reading":"차","pinyin":["cì"],"ja_on":["じ","し"],"ja_kun":["つ(ぐ)","つぎ"]},"款":{"trad":"款","gloss":"항목","reading":"관","pinyin":["kuǎn"],"ja_on":["かん"],"ja_kun":[]},"止":{"trad":"止","gloss":"그칠","reading":"지","pinyin":["zhǐ"],"ja_on":["し"],"ja_kun":["と(まる)","と(める)"]},"正":{"trad":"正","gloss":"바를","reading":"정","pinyin":["zhèng"],"ja_on":["せい","しょう"],"ja_kun":["ただ(しい)","まさ"]},"残":{"trad":"殘","gloss":"남을","reading":"잔","pinyin":["cán"],"ja_on":["ざん"],"ja_kun":["のこ(る)"]},"段":{"trad":"段","gloss":"층계","reading":"단","pinyin":["duàn"],"ja_on":["だん"],"ja_kun":[]},"水":{"trad":"水","gloss":"물","reading":"수","pinyin":["shuǐ"],"ja_on":["すい"],"ja_kun":["みず"]},"決":{"trad":"決","gloss":"결단할","reading":"결","pinyin":["jué"],"ja_on":["けつ"],"ja_kun":["き(める)"]},"注":{"trad":"注","gloss":"부을","reading":"주","pinyin":["zhù"],"ja_on":["ちゅう"],"ja_kun":["そそ(ぐ)"]},"活":{"trad":"活","gloss":"살","reading":"활","pinyin":["huó"],"ja_on":["かつ"],"ja_kun":[]},"消":{"trad":"消","gloss":"사라질","reading":"소","pinyin":["xiāo"],"ja_on":["しょう"],"ja_kun":["き(える)","け(す)"]},"添":{"trad":"添","gloss":"더할","reading":"첨","pinyin":["tiān"],"ja_on":["てん"],"ja_kun":["そ(える)"]},"港":{"trad":"港","gloss":"항구","reading":"항","pinyin":["gǎng"],"ja_on":["こう"],"ja_kun":["みなと"]},"火":{"trad":"火","gloss":"불","reading":"화","pinyin":["huǒ"],"ja_on":["か"],"ja_kun":["ひ"]},"灵":{"trad":"靈","gloss":"신령","reading":"령","pinyin":["líng"],"ja_on":[],"ja_kun":[]},"点":{"trad":"點","gloss":"점","reading":"점","pinyin":["diǎn"],"ja_on":["てん"],"ja_kun":[]},"然":{"trad":"然","gloss":"그러할","reading":"연","pinyin":["rán"],"ja_on":["ぜん","ねん"],"ja_kun":[]},"版":{"trad":"版","gloss":"판","reading":"판","pinyin":["bǎn"],"ja_on":["はん"],"ja_kun":[]},"班":{"trad":"班","gloss":"나눌","reading":"반","pinyin":["bān"],"ja_on":["はん"],"ja_kun":[]},"現":{"trad":"現","gloss":"나타날","reading":"현","pinyin":["xiàn"],"ja_on":["げん"],"ja_kun":["あらわ(れる)"]},"用":{"trad":"用","gloss":"쓸","reading":"용","pinyin":["yòng"],"ja_on":["よう"],"ja_kun":[]},"田":{"trad":"田","gloss":"밭","reading":"전","pinyin":["tián"],"ja_on":["でん"],"ja_kun":["た"]},"発":{"trad":"發","gloss":"필","reading":"발","pinyin":["fā"],"ja_on":["はつ","ほつ"],"ja_kun":[]},"的":{"trad":"的","gloss":"과녁","reading":"적","pinyin":["de"],"ja_on":[],"ja_kun":[],"note":"관형격 조사로 쓰이면 'de'."},"目":{"trad":"目","gloss":"눈","reading":"목","pinyin":["mù"],"ja_on":["もく"],"ja_kun":["め"]},"直":{"trad":"直","gloss":"곧을","reading":"직","pinyin":["zhí"],"ja_on":["ちょく","じき"],"ja_kun":["なお(す)"]},"相":{"trad":"相","gloss":"서로","reading":"상","pinyin":["xiāng","xiàng"],"ja_on":["そう","しょう"],"ja_kun":["あい"]},"着":{"trad":"着","gloss":"붙을","reading":"착","pinyin":["zháo","zhe"],"ja_on":["ちゃく"],"ja_kun":["き(る)","つ(く)"]},"短":{"trad":"短","gloss":"짧을","reading":"단","pinyin":["duǎn"],"ja_on":["たん"],"ja_kun":["みじか(い)"]},"确":{"trad":"確","gloss":"굳을","reading":"확","pinyin":["què"],"ja_on":["かく"],"ja_kun":["たし(か)"]},"確":{"trad":"確","gloss":"굳을","reading":"확","pinyin":["què"],"ja_on":["かく"],"ja_kun":["たし(か)"]},"社":{"trad":"社","gloss":"모일","reading":"사","pinyin":["shè"],"ja_on":["しゃ"],"ja_kun":["やしろ"]},"票":{"trad":"票","gloss":"표","reading":"표","pinyin":["piào"],"ja_on":["ひょう"],"ja_kun":[]},"离":{"trad":"離","gloss":"떠날","reading":"리","pinyin":["lí"],"ja_on":[],"ja_kun":[]},"程":{"trad":"程","gloss":"한도","reading":"정","pinyin":["chéng"],"ja_on":["てい"],"ja_kun":["ほど"]},"空":{"trad":"空","gloss":"빌","reading":"공","pinyin":["kōng"],"ja_on":["くう"],"ja_kun":["そら","あ(く)"]},"简":{"trad":"簡","gloss":"대쪽","reading":"간","pinyin":["jiǎn"],"ja_on":["かん"],"ja_kun":[]},"算":{"trad":"算","gloss":"셈할","reading":"산","pinyin":["suàn"],"ja_on":["さん"],"ja_kun":[]},"範":{"trad":"範","gloss":"법","reading":"범","pinyin":["fàn"],"ja_on":["はん"],"ja_kun":[]},"精":{"trad":"精","gloss":"정할","reading":"정","pinyin":["jīng"],"ja_on":["せい","しょう"],"ja_kun":[]},"納":{"trad":"納","gloss":"들일","reading":"납","pinyin":["nà"],"ja_on":["のう"],"ja_kun":["おさ(める)"]},"紹":{"trad":"紹","gloss":"이을","reading":"소","pinyin":["shào"],"ja_on":["しょう"],"ja_kun":[]},"終":{"trad":"終","gloss":"마칠","reading":"종","pinyin":["zhōng"],"ja_on":["しゅう"],"ja_kun":["お(わる)"]},"経":{"trad":"經","gloss":"지날","reading":"경","pinyin":["jīng"],"ja_on":["けい","きょう"],"ja_kun":["へ(る)"]},"締":{"trad":"締","gloss":"맺을","reading":"체","pinyin":["dì"],"ja_on":["てい"],"ja_kun":["し(める)"]},"縮":{"trad":"縮","gloss":"줄일","reading":"축","pinyin":["suō"],"ja_on":["しゅく"],"ja_kun":["ちぢ(む)"]},"繰":{"trad":"繰","gloss":"고를","reading":"조","pinyin":["qiāo"],"ja_on":["そう"],"ja_kun":["く(る)"]},"纪":{"trad":"紀","gloss":"벼리","reading":"기","pinyin":["jì"],"ja_on":[],"ja_kun":[]},"线":{"trad":"線","gloss":"줄","reading":"선","pinyin":["xiàn"],"ja_on":["せん"],"ja_kun":[]},"结":{"trad":"結","gloss":"맺을","reading":"결","pinyin":["jié"],"ja_on":[],"ja_kun":[]},"给":{"trad":"給","gloss":"줄","reading":"급","pinyin":["gěi"],"ja_on":["きゅう"],"ja_kun":[]},"续":{"trad":"續","gloss":"이을","reading":"속","pinyin":["xù"],"ja_on":[],"ja_kun":[]},"缩":{"trad":"縮","gloss":"줄일","reading":"축","pinyin":["suō"],"ja_on":["しゅく"],"ja_kun":["ちぢ(む)"]},"羽":{"trad":"羽","gloss":"깃","reading":"우","pinyin":["yǔ"],"ja_on":["う"],"ja_kun":["はね","は"]},"职":{"trad":"職","gloss":"직분","reading":"직","pinyin":["zhí"],"ja_on":[],"ja_kun":[]},"聞":{"trad":"聞","gloss":"들을","reading":"문","pinyin":["wén"],"ja_on":["ぶん"],"ja_kun":["き(く)"]},"能":{"trad":"能","gloss":"능할","reading":"능","pinyin":["néng"],"ja_on":["のう"],"ja_kun":[]},"航":{"trad":"航","gloss":"배","reading":"항","pinyin":["háng"],"ja_on":["こう"],"ja_kun":[]},"良":{"trad":"良","gloss":"어질","reading":"량","pinyin":["liáng"],"ja_on":["りょう"],"ja_kun":["よ(い)"]},"色":{"trad":"色","gloss":"빛","reading":"색","pinyin":["sè"],"ja_on":["しょく","しき"],"ja_kun":["いろ"]},"荐":{"trad":"薦","gloss":"천거할","reading":"천","pinyin":["jiàn"],"ja_on":[],"ja_kun":[]},"荷":{"trad":"荷","gloss":"연꽃","reading":"하","pinyin":["hé"],"ja_on":["か"],"ja_kun":["に"]},"营":{"trad":"營","gloss":"경영할","reading":"영","pinyin":["yíng"],"ja_on":["えい"],"ja_kun":["いとな(む)"]},"虑":{"trad":"慮","gloss":"생각할","reading":"려","pinyin":["lǜ"],"ja_on":["りょ"],"ja_kun":["おもんぱか(る)"]},"行":{"trad":"行","gloss":"다닐","reading":"행","pinyin":["xíng"],"ja_on":["こう","ぎょう"],"ja_kun":["い(く)","ゆ(く)"]},"补":{"trad":"補","gloss":"기울","reading":"보","pinyin":["bǔ"],"ja_on":["ほ"],"ja_kun":["おぎな(う)"]},"表":{"trad":"表","gloss":"겉","reading":"표","pinyin":["biǎo"],"ja_on":["ひょう"],"ja_kun":["おもて","あらわ(す)"]},"要":{"trad":"要","gloss":"요긴할","reading":"요","pinyin":["yào"],"ja_on":["よう"],"ja_kun":["い(る)"]},"討":{"trad":"討","gloss":"칠","reading":"토","pinyin":["tǎo"],"ja_on":["とう"],"ja_kun":["う(つ)"]},"訪":{"trad":"訪","gloss":"찾을","reading":"방","pinyin":["fǎng"],"ja_on":["ほう"],"ja_kun":["たず(ねる)"]},"話":{"trad":"話","gloss":"말씀","reading":"화","pinyin":["huà"],"ja_on":["わ"],"ja_kun":["はな(す)","はなし"]},"認":{"trad":"認","gloss":"알","reading":"인","pinyin":["rèn"],"ja_on":["にん"],"ja_kun":["みと(める)"]},"調":{"trad":"調","gloss":"고를","reading":"조","pinyin":["tiáo","diào"],"ja_on":["ちょう"],"ja_kun":["しら(べる)"]},"議":{"trad":"議","gloss":"의논할","reading":"의","pinyin":["yì"],"ja_on":["ぎ"],"ja_kun":[]},"订":{"trad":"訂","gloss":"바로잡을","reading":"정","pinyin":["dìng"],"ja_on":["てい"],"ja_kun":[]},"认":{"trad":"認","gloss":"알","reading":"인","pinyin":["rèn"],"ja_on":["にん"],"ja_kun":["みと(める)"]},"讨":{"trad":"討","gloss":"칠","reading":"토","pinyin":["tǎo"],"ja_on":["とう"],"ja_kun":["う(つ)"]},"议":{"trad":"議","gloss":"의논할","reading":"의","pinyin":["yì"],"ja_on":[],"ja_kun":[]},"论":{"trad":"論","gloss":"의논할","reading":"론","pinyin":["lùn"],"ja_on":["ろん"],"ja_kun":[]},"访":{"trad":"訪","gloss":"찾을","reading":"방","pinyin":["fǎng"],"ja_on":["ほう"],"ja_kun":["たず(ねる)"]},"评":{"trad":"評","gloss":"평할","reading":"평","pinyin":["píng"],"ja_on":["ひょう"],"ja_kun":[]},"诉":{"trad":"訴","gloss":"하소연할","reading":"소","pinyin":["sù"],"ja_on":[],"ja_kun":[]},"话":{"trad":"話","gloss":"말씀","reading":"화","pinyin":["huà"],"ja_on":["わ"],"ja_kun":["はな(す)","はなし"]},"说":{"trad":"說","gloss":"말씀","reading":"설","pinyin":["shuō"],"ja_on":["せつ"],"ja_kun":["と(く)"]},"请":{"trad":"請","gloss":"청할","reading":"청","pinyin":["qǐng"],"ja_on":[],"ja_kun":[]},"費":{"trad":"費","gloss":"쓸","reading":"비","pinyin":["fèi"],"ja_on":["ひ"],"ja_kun":["つい(やす)"]},"賛":{"trad":"贊","gloss":"도울","reading":"찬","pinyin":["zàn"],"ja_on":["さん"],"ja_kun":[]},"责":{"trad":"責","gloss":"꾸짖을","reading":"책","pinyin":["zé"],"ja_on":[],"ja_kun":[]},"货":{"trad":"貨","gloss":"재물","reading":"화","pinyin":["huò"],"ja_on":[],"ja_kun":[]},"购":{"trad":"購","gloss":"살","reading":"구","pinyin":["gòu"],"ja_on":["こう"],"ja_kun":[]},"贵":{"trad":"貴","gloss":"귀할","reading":"귀","pinyin":["guì"],"ja_on":["き"],"ja_kun":["とうと(い)"]},"跟":{"trad":"跟","gloss":"따를","reading":"근","pinyin":["gēn"],"ja_on":[],"ja_kun":[]},"軟":{"trad":"軟","gloss":"연할","reading":"연","pinyin":["ruǎn"],"ja_on":["なん"],"ja_kun":["やわ(らかい)"]},"车":{"trad":"車","gloss":"수레","reading":"차","pinyin":["chē"],"ja_on":["しゃ"],"ja_kun":["くるま"]},"过":{"trad":"過","gloss":"지날","reading":"과","pinyin":["guò"],"ja_on":["か"],"ja_kun":["す(ぎる)"]},"运":{"trad":"運","gloss":"옮길","reading":"운","pinyin":["yùn"],"ja_on":["うん"],"ja_kun":["はこ(ぶ)"]},"近":{"trad":"近","gloss":"가까울","reading":"근","pinyin":["jìn"],"ja_on":["きん"],"ja_kun":["ちか(い)"]},"返":{"trad":"返","gloss":"돌이킬","reading":"반","pinyin":["fǎn"],"ja_on":["へん"],"ja_kun":["かえ(す)"]},"进":{"trad":"進","gloss":"나아갈","reading":"진","pinyin":["jìn"],"ja_on":["しん"],"ja_kun":["すす(む)"]},"迟":{"trad":"遲","gloss":"늦을","reading":"지","pinyin":["chí"],"ja_on":["ち"],"ja_kun":["おく(れる)"]},"送":{"trad":"送","gloss":"보낼","reading":"송","pinyin":["sòng"],"ja_on":["そう"],"ja_kun":["おく(る)"]},"通":{"trad":"通","gloss":"통할","reading":"통","pinyin":["tōng"],"ja_on":["つう"],"ja_kun":["とお(る)","かよ(う)"]},"週":{"trad":"週","gloss":"두루","reading":"주","pinyin":["zhōu"],"ja_on":["しゅう"],"ja_kun":[]},"進":{"trad":"進","gloss":"나아갈","reading":"진","pinyin":["jìn"],"ja_on":["しん"],"ja_kun":["すす(む)"]},"遅":{"trad":"遲","gloss":"늦을","reading":"지","pinyin":["chí"],"ja_on":["ち"],"ja_kun":["おく(れる)"]},"運":{"trad":"運","gloss":"옮길","reading":"운","pinyin":["yùn"],"ja_on":["うん"],"ja_kun":["はこ(ぶ)"]},"都":{"trad":"都","gloss":"도읍","reading":"도","pinyin":["dōu","dū"],"ja_on":["と","つ"],"ja_kun":["みやこ"]},"酒":{"trad":"酒","gloss":"술","reading":"주","pinyin":["jiǔ"],"ja_on":["しゅ"],"ja_kun":[]},"量":{"trad":"量","gloss":"헤아릴","reading":"량","pinyin":["liàng"],"ja_on":["りょう"],"ja_kun":["はか(る)"]},"金":{"trad":"金","gloss":"쇠","reading":"금","pinyin":["jīn"],"ja_on":["きん","こん"],"ja_kun":["かね"]},"録":{"trad":"錄","gloss":"기록할","reading":"록","pinyin":["lù"],"ja_on":["ろく"],"ja_kun":[]},"销":{"trad":"銷","gloss":"녹일","reading":"소","pinyin":["xiāo"],"ja_on":[],"ja_kun":[]},"間":{"trad":"間","gloss":"사이","reading":"간","pinyin":["jiān"],"ja_on":["かん"],"ja_kun":["あいだ"]},"问":{"trad":"問","gloss":"물을","reading":"문","pinyin":["wèn"],"ja_on":["もん"],"ja_kun":["と(う)"]},"间":{"trad":"間","gloss":"사이","reading":"간","pinyin":["jiān"],"ja_on":["かん","けん"],"ja_kun":["あいだ","ま"]},"队":{"trad":"隊","gloss":"무리","reading":"대","pinyin":["duì"],"ja_on":["たい"],"ja_kun":[]},"阶":{"trad":"階","gloss":"섬돌","reading":"계","pinyin":["jiē"],"ja_on":[],"ja_kun":[]},"附":{"trad":"附","gloss":"붙을","reading":"부","pinyin":["fù"],"ja_on":["ふ"],"ja_kun":["つ(く)"]},"電":{"trad":"電","gloss":"번개","reading":"전","pinyin":["diàn"],"ja_on":["でん"],"ja_kun":[]},"需":{"trad":"需","gloss":"구할","reading":"수","pinyin":["xū"],"ja_on":["じゅ"],"ja_kun":[]},"頃":{"trad":"頃","gloss":"잠깐","reading":"경","pinyin":["qǐng"],"ja_on":["けい"],"ja_kun":["ころ"]},"項":{"trad":"項","gloss":"목","reading":"항","pinyin":["xiàng"],"ja_on":["こう"],"ja_kun":[]},"順":{"trad":"順","gloss":"순할","reading":"순","pinyin":["shùn"],"ja_on":["じゅん"],"ja_kun":[]},"領":{"trad":"領","gloss":"거느릴","reading":"령","pinyin":["lǐng"],"ja_on":["りょう"],"ja_kun":[]},"顧":{"trad":"顧","gloss":"돌아볼","reading":"고","pinyin":["gù"],"ja_on":["こ"],"ja_kun":["かえり(みる)"]},"项":{"trad":"項","gloss":"목","reading":"항","pinyin":["xiàng"],"ja_on":[],"ja_kun":[]},"顺":{"trad":"順","gloss":"순할","reading":"순","pinyin":["shùn"],"ja_on":["じゅん"],"ja_kun":[]},"顾":{"trad":"顧","gloss":"돌아볼","reading":"고","pinyin":["gù"],"ja_on":["こ"],"ja_kun":["かえり(みる)"]},"飛":{"trad":"飛","gloss":"날","reading":"비","pinyin":["fēi"],"ja_on":["ひ"],"ja_kun":["と(ぶ)"]},"首":{"trad":"首","gloss":"머리","reading":"수","pinyin":["shǒu"],"ja_on":["しゅ"],"ja_kun":["くび"]},"高":{"trad":"高","gloss":"높을","reading":"고","pinyin":["gāo"],"ja_on":["こう"],"ja_kun":["たか(い)"]},"黄":{"trad":"黃","gloss":"누를","reading":"황","pinyin":["huáng"],"ja_on":["こう","おう"],"ja_kun":["き","こ"]}}}</script>
+<script>(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var CJK = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g;
+  var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast'; el.className = 'toast';
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ---------- 데이터 ---------- */
+  var DATA = {};
+  try { DATA = JSON.parse(($('#app-data') || {}).textContent || '{}'); } catch (e) { DATA = {}; }
+
+  var state = {
+    date: null,
+    cat: '전체',
+    view: 'study',
+    hide: { ko: false, pinyin: false, ruby: false },
+    rate: 1,
+    loop: false,
+    theme: 'auto',
+    sentMarks: {},
+    hanjaMarks: {},
+    sheetChar: null
+  };
+
+  function loadLS(key, fallback) {
+    try {
+      var v = localStorage.getItem('bl.' + key);
+      return v == null ? fallback : JSON.parse(v);
+    } catch (e) { return fallback; }
+  }
+  function saveLS(key, val) {
+    try { localStorage.setItem('bl.' + key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  function readPrefs() {
+    state.hide = Object.assign({ ko: false, pinyin: false, ruby: false }, loadLS('hide', {}));
+    state.rate = loadLS('rate', 1) === 0.7 ? 0.7 : 1;
+    state.loop = !!loadLS('loop', false);
+    state.theme = loadLS('theme', 'auto');
+    state.sentMarks = loadLS('sentMarks', {}) || {};
+    state.hanjaMarks = loadLS('hanjaMarks', {}) || {};
+  }
+
+  var ALL_DATES = Object.keys(DATA.lessons || {}).sort();
+  var CATS = DATA.categories || [];
+  var HANJA = DATA.hanja || {};
+  var BY_ID = {};
+  ALL_DATES.forEach(function (d) {
+    (DATA.lessons[d].sentences || []).forEach(function (s) { BY_ID[s.id] = { s: s, date: d }; });
+  });
+
+  function todayStr() {
+    try { return new Date().toLocaleDateString('sv-SE'); } catch (e) {}
+    var n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  }
+  function fmtDate(d) {
+    var p = d.split('-').map(Number);
+    var dt = new Date(p[0], p[1] - 1, p[2]);
+    return p[0] + '년 ' + p[1] + '월 ' + p[2] + '일 (' + '일월화수목금토'[dt.getDay()] + ')';
+  }
+  function shortDate(d) {
+    var p = d.split('-').map(Number);
+    return p[1] + '월 ' + p[2] + '일';
+  }
+
+  /* ---------- 한자 렌더 ---------- */
+  function hanjaSpans(text, lang) {
+    var out = '', last = 0, m;
+    var re = new RegExp(CJK.source, 'g');
+    while ((m = re.exec(text))) {
+      out += esc(text.slice(last, m.index));
+      out += '<span class="hanja" role="button" tabindex="0" data-h="' + esc(m[0]) + '" data-lang="' + lang + '">' + esc(m[0]) + '</span>';
+      last = re.lastIndex;
+    }
+    return out + esc(text.slice(last));
+  }
+
+  function zhHTML(text) { return hanjaSpans(text, 'zh'); }
+
+  function jaHTML(markup) {
+    var out = '', last = 0, m;
+    var re = /([^\[\]]+)\[([^\[\]]+)\]/g;
+    while ((m = re.exec(markup))) {
+      out += esc(markup.slice(last, m.index));
+      out += '<ruby>' + hanjaSpans(m[1], 'ja') + '<rt>' + esc(m[2]) + '</rt></ruby>';
+      last = re.lastIndex;
+    }
+    out += esc(markup.slice(last));
+    return out;
+  }
+
+  function jaText(markup) { return String(markup || '').replace(/\[[^\]]*\]/g, ''); }
+
+  /* ---------- TTS ---------- */
+  var voices = [];
+  function loadVoices() {
+    try { voices = window.speechSynthesis ? window.speechSynthesis.getVoices() || [] : []; } catch (e) { voices = []; }
+  }
+  if (window.speechSynthesis) {
+    loadVoices();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    } else {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+  }
+  var FEMALE = /(female|woman|samantha|victoria|karen|moira|tessa|fiona|serena|susan|zira|kyoko|yuna|tingting|meijia|xiaoxiao|xiaoyi|huihui|kathy|sora|nora|google|여성|女)/i;
+  var MALE = /(\bmale\b|\bman\b|daniel|alex\b|fred|otoya|takumi|yunxi|yunjian|yunyang|liang|david|mark|george|james|thomas|남성)/i;
+
+  function pickVoice(lang) {
+    if (!voices.length) loadVoices();
+    var target = lang.replace('_', '-').toLowerCase();
+    var list = voices.filter(function (v) {
+      return String(v.lang || '').replace('_', '-').toLowerCase().indexOf(target.slice(0, 2)) === 0;
+    });
+    if (!list.length) return null;
+    var score = function (v) {
+      var n = (v.name || '') + ' ' + (v.voiceURI || '');
+      var s = 0;
+      if (FEMALE.test(n)) s += 3;
+      if (MALE.test(n)) s -= 5;
+      if (String(v.lang || '').replace('_', '-').toLowerCase() === target) s += 1;
+      if (v.localService) s += 0.3;
+      return s;
+    };
+    return list.slice().sort(function (a, b) { return score(b) - score(a); })[0] || null;
+  }
+
+  var seqToken = 0;
+  var sharedAudio = new Audio();
+  sharedAudio.preload = 'auto';
+  function cancelSpeech() {
+    seqToken++;
+    try { sharedAudio.onended = null; sharedAudio.onerror = null; sharedAudio.pause(); } catch (e) {}
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    $$('.spk.playing,.seq.playing,#playAllBtn.playing').forEach(function (b) {
+      b.classList.remove('playing');
+      if (b.classList.contains('seq')) b.textContent = '▶ 영·중·일 연속';
+      if (b.id === 'playAllBtn') b.textContent = '▶ 전체';
+    });
+  }
+
+  function speakWebSpeech(text, lang, btn) {
+    return new Promise(function (resolve) {
+      if (!window.speechSynthesis || !text) return resolve();
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = state.rate;
+      u.pitch = 1.03;
+      var v = pickVoice(lang);
+      if (v) u.voice = v;
+      var done = false;
+      var finish = function () {
+        if (done) return;
+        done = true;
+        if (btn) btn.classList.remove('playing');
+        resolve();
+      };
+      u.onend = finish;
+      u.onerror = finish;
+      if (btn) btn.classList.add('playing');
+      setTimeout(finish, Math.max(5000, text.length * 300 / state.rate));
+      try { window.speechSynthesis.speak(u); } catch (e) { finish(); }
+    });
+  }
+
+  function speakOnce(text, lang, btn, sentId, token) {
+    var shortLang = lang === 'zh-CN' ? 'zh' : lang === 'ja-JP' ? 'ja' : 'en';
+    if (sentId) {
+      return new Promise(function (resolve) {
+        if (token !== undefined && token !== seqToken) return resolve();
+        var done = false;
+        var timer = null;
+        var finish = function () {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          sharedAudio.onended = null;
+          sharedAudio.onerror = null;
+          if (btn) btn.classList.remove('playing');
+          resolve();
+        };
+        if (btn) btn.classList.add('playing');
+        sharedAudio.onended = finish;
+        sharedAudio.onerror = function () {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          sharedAudio.onended = null;
+          sharedAudio.onerror = null;
+          speakWebSpeech(text, lang, btn).then(resolve);
+        };
+        timer = setTimeout(finish, 15000);
+        try {
+          sharedAudio.src = 'audio/' + sentId + '-' + shortLang + '.mp3';
+          sharedAudio.load();
+          sharedAudio.playbackRate = state.rate;
+          var p = sharedAudio.play();
+          if (p && typeof p.catch === 'function') {
+            p.catch(function () {
+              if (done) return;
+              done = true;
+              clearTimeout(timer);
+              sharedAudio.onended = null;
+              sharedAudio.onerror = null;
+              speakWebSpeech(text, lang, btn).then(resolve);
+            });
+          }
+        } catch (e) {
+          finish();
+        }
+      });
+    }
+    return speakWebSpeech(text, lang, btn);
+  }
+
+  function sentenceById(id) { return BY_ID[id] ? BY_ID[id].s : null; }
+
+  async function playOne(s, lang, btn) {
+    cancelSpeech();
+    var token = seqToken;
+    var text = lang === 'zh-CN' ? s.zh : lang === 'ja-JP' ? jaText(s.ja) : s.en;
+    await speakOnce(text, lang, btn, s.id, token);
+  }
+
+  async function playSequence(s, btn) {
+    cancelSpeech();
+    var token = seqToken;
+    btn.classList.add('playing');
+    btn.textContent = '■ 재생 중 (누르면 정지)';
+    var steps = [['en-US', s.en], ['zh-CN', s.zh], ['ja-JP', jaText(s.ja)]];
+    do {
+      for (var i = 0; i < steps.length; i++) {
+        if (token !== seqToken) return;
+        await speakOnce(steps[i][1], steps[i][0], null, s.id, token);
+        if (token !== seqToken) return;
+        await wait(350);
+      }
+      if (state.loop && token === seqToken) await wait(500);
+    } while (state.loop && token === seqToken);
+    if (token === seqToken) {
+      btn.classList.remove('playing');
+      btn.textContent = '▶ 영·중·일 연속';
+    }
+  }
+
+  async function playAllVisible(btn) {
+    cancelSpeech();
+    var lesson = currentLesson();
+    if (!lesson) return;
+    var list = (lesson.sentences || []).filter(function (s) { return state.cat === '전체' || s.category === state.cat; });
+    if (!list.length) return;
+    var token = seqToken;
+    btn.classList.add('playing');
+    btn.textContent = '■ 전체 정지';
+    do {
+      for (var k = 0; k < list.length; k++) {
+        var s = list[k];
+        var steps = [['en-US', s.en], ['zh-CN', s.zh], ['ja-JP', jaText(s.ja)]];
+        for (var i = 0; i < steps.length; i++) {
+          if (token !== seqToken) return;
+          await speakOnce(steps[i][1], steps[i][0], null, s.id, token);
+          if (token !== seqToken) return;
+          await wait(350);
+        }
+        if (token !== seqToken) return;
+        await wait(450);
+      }
+      if (state.loop && token === seqToken) await wait(600);
+    } while (state.loop && token === seqToken);
+    if (token === seqToken) {
+      btn.classList.remove('playing');
+      btn.textContent = '▶ 전체';
+    }
+  }
+
+  /* ---------- 렌더 ---------- */
+  function currentLesson() { return DATA.lessons ? DATA.lessons[state.date] : null; }
+
+  function cardHTML(s, idx) {
+    var marked = !!state.sentMarks[s.id];
+    return '' +
+      '<article class="card" data-id="' + esc(s.id) + '">' +
+        '<div class="card-head">' +
+          '<span class="num">' + (idx + 1) + '</span>' +
+          '<span class="cat">' + esc(s.category) + '</span>' +
+          '<button class="star' + (marked ? ' on' : '') + '" data-star="' + esc(s.id) + '" aria-label="문장 북마크" aria-pressed="' + marked + '">' + (marked ? '★' : '☆') + '</button>' +
+        '</div>' +
+        '<div class="line"><span class="tag">EN</span><div class="txt en">' + esc(s.en) + '</div>' +
+          '<button class="spk" data-spk="' + esc(s.id) + '" data-lang="en-US" aria-label="영어 듣기">🔊</button></div>' +
+        '<div class="line"><span class="tag">中文</span><div class="txt zh"><div>' + zhHTML(s.zh) + '</div>' +
+          '<div class="pinyin">' + esc(s.pinyin) + '</div></div>' +
+          '<button class="spk" data-spk="' + esc(s.id) + '" data-lang="zh-CN" aria-label="중국어 듣기">🔊</button></div>' +
+        '<div class="line"><span class="tag">日本語</span><div class="txt ja ja-txt">' + jaHTML(s.ja) + '</div>' +
+          '<button class="spk" data-spk="' + esc(s.id) + '" data-lang="ja-JP" aria-label="일본어 듣기">🔊</button></div>' +
+        '<div class="line"><span class="tag">해석</span><div class="txt ko">' + esc(s.ko) + '</div></div>' +
+        '<div class="tip">💡 <b>핵심 표현</b> · ' + esc(s.tip) + '</div>' +
+        '<div class="card-foot"><button class="seq" data-seq="' + esc(s.id) + '">▶ 영·중·일 연속</button></div>' +
+      '</article>';
+  }
+
+  function applyHide(root) {
+    $$('.txt.ko', root).forEach(function (el) { el.classList.toggle('secret', !!state.hide.ko); });
+    $$('.pinyin', root).forEach(function (el) { el.classList.toggle('secret', !!state.hide.pinyin); });
+    $$('.ja-txt', root).forEach(function (el) { el.classList.toggle('hide-ruby', !!state.hide.ruby); });
+    $$('.toggle').forEach(function (b) {
+      b.classList.toggle('on', !!state.hide[b.getAttribute('data-hide')]);
+    });
+  }
+
+  function renderDay() {
+    var lesson = currentLesson();
+    var wrap = $('#sentences');
+    if (!lesson) {
+      wrap.innerHTML = '<p class="empty">이 날짜의 학습이 아직 없습니다.<br>매일 아침 6시에 5문장이 올라옵니다.</p>';
+      $('#dayTheme').textContent = '학습 준비 중';
+      return;
+    }
+    var all = lesson.sentences || [];
+    var list = all.filter(function (s) { return state.cat === '전체' || s.category === state.cat; });
+    wrap.innerHTML = list.length
+      ? list.map(function (s) { return cardHTML(s, all.indexOf(s)); }).join('')
+      : '<p class="empty">이 상황의 문장이 오늘은 없습니다.</p>';
+    $('#dateLabel').textContent = fmtDate(state.date);
+    $('#dateInput').value = state.date;
+    $('#dayTheme').textContent = lesson.theme || '오늘의 비즈니스 회화 5문장';
+    var i = ALL_DATES.indexOf(state.date);
+    $('#prevDay').disabled = i <= 0;
+    $('#nextDay').disabled = i < 0 || i >= ALL_DATES.length - 1;
+    applyHide(wrap);
+  }
+
+  function renderChips() {
+    var cats = ['전체'].concat(CATS);
+    $('#catChips').innerHTML = cats.map(function (c) {
+      return '<button class="chip' + (state.cat === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+    }).join('');
+  }
+
+  function renderReview() {
+    var ids = Object.keys(state.sentMarks).filter(function (k) { return state.sentMarks[k] && BY_ID[k]; });
+    ids.sort(function (a, b) { return BY_ID[b].date.localeCompare(BY_ID[a].date); });
+    var wrap = $('#reviewSentences');
+    if (!ids.length) {
+      wrap.innerHTML = '<p class="empty">문장 오른쪽 ☆을 누르면 여기에 모여요.</p>';
+    } else {
+      wrap.innerHTML = ids.map(function (id) {
+        var rec = BY_ID[id];
+        var all = (DATA.lessons[rec.date] || {}).sentences || [];
+        return '<div class="rev-date sub">' + esc(fmtDate(rec.date)) + '</div>' + cardHTML(rec.s, Math.max(0, all.indexOf(rec.s)));
+      }).join('');
+    }
+    var chars = Object.keys(state.hanjaMarks).filter(function (c) { return state.hanjaMarks[c] && HANJA[c]; });
+    chars.sort(function (a, b) { return (HANJA[a].reading || '').localeCompare(HANJA[b].reading || '', 'ko'); });
+    $('#hzCount').textContent = chars.length ? '(' + chars.length + ')' : '';
+    $('#reviewHanja').innerHTML = chars.length
+      ? chars.map(function (c) {
+          return '<button class="hzcell" data-h="' + esc(c) + '" data-lang="both"><div class="big">' + esc(c) + '</div>' +
+            '<div class="small">' + esc(HANJA[c].gloss + ' ' + HANJA[c].reading) + '</div></button>';
+        }).join('')
+      : '<p class="empty" style="grid-column:1/-1">한자를 눌러 ⭐ 북마크를 하면 여기에 모여요.</p>';
+    applyHide(document);
+  }
+
+  function renderArchive() {
+    var list = ALL_DATES.slice().reverse();
+    $('#archiveList').innerHTML = list.map(function (d) {
+      var l = DATA.lessons[d];
+      var marks = (l.sentences || []).filter(function (s) { return state.sentMarks[s.id]; }).length;
+      return '<li><button data-goday="' + d + '">' +
+        '<span class="d">' + esc(shortDate(d)) + '</span>' +
+        '<span class="t">' + esc(l.theme || '') + '</span>' +
+        (marks ? '<span class="n">★ ' + marks + '</span>' : '') +
+        '<span class="n">' + (l.sentences || []).length + '문장</span>' +
+      '</button></li>';
+    }).join('') || '<p class="empty">아직 쌓인 학습이 없습니다.</p>';
+  }
+
+  /* ---------- 한자 시트 ---------- */
+  function openSheet(ch, lang) {
+    var e = HANJA[ch];
+    state.sheetChar = ch;
+    $('#sheetChar').textContent = ch;
+    if (!e) {
+      $('#sheetHun').innerHTML = '사전에 없는 한자';
+      $('#sheetChips').innerHTML = '';
+      $('#sheetNote').textContent = '이 글자는 아직 훈음 사전에 없습니다.';
+      $('#sheetBook').style.display = 'none';
+    } else {
+      $('#sheetHun').innerHTML = esc(e.gloss) + ' <span class="q">"' + esc(e.reading) + '"</span>';
+      var chips = [];
+      if (e.trad && e.trad !== ch) chips.push('<span>번체 <b>' + esc(e.trad) + '</b></span>');
+      if (e.pinyin && e.pinyin.length) chips.push('<span>병음 <b>' + esc(e.pinyin.join(' / ')) + '</b></span>');
+      if (e.ja_on && e.ja_on.length) chips.push('<span>음독 <b>' + esc(e.ja_on.join('·')) + '</b></span>');
+      if (e.ja_kun && e.ja_kun.length) chips.push('<span>훈독 <b>' + esc(e.ja_kun.join('·')) + '</b></span>');
+      $('#sheetChips').innerHTML = chips.join('');
+      $('#sheetNote').textContent = e.note || '';
+      $('#sheetBook').style.display = '';
+      var on = !!state.hanjaMarks[ch];
+      $('#sheetBook').classList.toggle('on', on);
+      $('#sheetBook').textContent = on ? '★ 북마크됨 (누르면 해제)' : '⭐ 이 한자 북마크';
+    }
+    $('#sheet').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    $('#sheet').hidden = true;
+    document.body.style.overflow = '';
+    state.sheetChar = null;
+  }
+
+  /* ---------- 테마 ---------- */
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function applyTheme() {
+    var dark = state.theme === 'dark' || (state.theme === 'auto' && mq && mq.matches);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0b1220' : '#f5f7fc');
+    $('#themeBtn').textContent = state.theme === 'auto' ? '🌗' : dark ? '☀️' : '🌙';
+  }
+  function cycleTheme() {
+    state.theme = state.theme === 'auto' ? 'light' : state.theme === 'light' ? 'dark' : 'auto';
+    saveLS('theme', state.theme);
+    applyTheme();
+  }
+
+  /* ---------- 보기 전환 ---------- */
+  function switchView(name) {
+    if (name === state.view) return;
+    state.view = name;
+    cancelSpeech();
+    $$('.view').forEach(function (v) { v.hidden = v.id !== 'view-' + name; });
+    $$('.tab').forEach(function (t) { t.classList.toggle('active', t.getAttribute('data-view') === name); });
+    if (name === 'review') renderReview();
+    if (name === 'archive') renderArchive();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function goDay(d) {
+    if (!DATA.lessons || !DATA.lessons[d]) return;
+    state.date = d;
+    renderDay();
+    if (state.view !== 'study') switchView('study');
+  }
+
+  /* ---------- 이벤트 ---------- */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest('button, .hanja, .secret, .tab, .ja-txt, [data-close]');
+    if (!t) return;
+
+    if (t.classList.contains('hanja')) {
+      ev.preventDefault();
+      openSheet(t.getAttribute('data-h'), t.getAttribute('data-lang'));
+      return;
+    }
+    if (t.classList.contains('secret')) {
+      t.classList.toggle('revealed');
+      return;
+    }
+    if (t.classList.contains('ja-txt')) {
+      if (state.hide.ruby) t.classList.toggle('revealed');
+      return;
+    }
+    if (t.hasAttribute('data-spk')) {
+      var s1 = sentenceById(t.getAttribute('data-spk'));
+      if (s1) playOne(s1, t.getAttribute('data-lang'), t);
+      return;
+    }
+    if (t.hasAttribute('data-seq')) {
+      var s2 = sentenceById(t.getAttribute('data-seq'));
+      if (!s2) return;
+      if (t.classList.contains('playing')) { cancelSpeech(); return; }
+      playSequence(s2, t);
+      return;
+    }
+    if (t.hasAttribute('data-star')) {
+      var id = t.getAttribute('data-star');
+      if (state.sentMarks[id]) delete state.sentMarks[id]; else state.sentMarks[id] = true;
+      saveLS('sentMarks', state.sentMarks);
+      t.classList.toggle('on', !!state.sentMarks[id]);
+      t.textContent = state.sentMarks[id] ? '★' : '☆';
+      t.setAttribute('aria-pressed', String(!!state.sentMarks[id]));
+      return;
+    }
+    if (t.hasAttribute('data-cat')) {
+      state.cat = t.getAttribute('data-cat');
+      renderChips();
+      renderDay();
+      return;
+    }
+    if (t.hasAttribute('data-goday')) { goDay(t.getAttribute('data-goday')); return; }
+    if (t.hasAttribute('data-view')) { switchView(t.getAttribute('data-view')); return; }
+    if (t.hasAttribute('data-hide')) {
+      var k = t.getAttribute('data-hide');
+      state.hide[k] = !state.hide[k];
+      saveLS('hide', state.hide);
+      $$('.secret').forEach(function (el) { el.classList.remove('revealed'); });
+      $$('.ja-txt').forEach(function (el) { el.classList.remove('revealed'); });
+      applyHide(document);
+      return;
+    }
+    if (t.hasAttribute('data-close')) { closeSheet(); return; }
+
+    switch (t.id) {
+      case 'themeBtn': cycleTheme(); break;
+      case 'rateBtn':
+        state.rate = state.rate === 1 ? 0.7 : 1;
+        saveLS('rate', state.rate);
+        t.textContent = state.rate.toFixed(1) + 'x';
+        try { sharedAudio.playbackRate = state.rate; } catch (e) {}
+        break;
+      case 'loopBtn':
+        state.loop = !state.loop;
+        saveLS('loop', state.loop);
+        t.classList.toggle('active', state.loop);
+        t.setAttribute('aria-pressed', String(state.loop));
+        t.textContent = state.loop ? '🔁 반복 ON' : '🔁 반복 OFF';
+        toast(state.loop ? '🔁 무한 반복 켜짐' : '🔁 무한 반복 꺼짐');
+        break;
+      case 'playAllBtn':
+        if (t.classList.contains('playing')) { cancelSpeech(); }
+        else { playAllVisible(t); }
+        break;
+      case 'todayBtn': goDay(todayStr()); break;
+      case 'prevDay': {
+        var i = ALL_DATES.indexOf(state.date);
+        if (i > 0) goDay(ALL_DATES[i - 1]);
+        break;
+      }
+      case 'nextDay': {
+        var j = ALL_DATES.indexOf(state.date);
+        if (j >= 0 && j < ALL_DATES.length - 1) goDay(ALL_DATES[j + 1]);
+        break;
+      }
+      case 'sheetBook': {
+        var c = state.sheetChar;
+        if (!c) break;
+        if (state.hanjaMarks[c]) delete state.hanjaMarks[c]; else state.hanjaMarks[c] = true;
+        saveLS('hanjaMarks', state.hanjaMarks);
+        openSheet(c, 'both');
+        break;
+      }
+    }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList && ev.target.classList.contains('hanja')) {
+      ev.preventDefault();
+      openSheet(ev.target.getAttribute('data-h'), ev.target.getAttribute('data-lang'));
+    }
+    if (ev.key === 'Escape' && !$('#sheet').hidden) closeSheet();
+  });
+
+  $('#dateInput').addEventListener('change', function (ev) {
+    var d = ev.target.value;
+    if (DATA.lessons && DATA.lessons[d]) { state.date = d; renderDay(); }
+    else {
+      ev.target.value = state.date;
+      toast(fmtDate(d) + ' 학습은 아직 없습니다.');
+    }
+  });
+
+  if (mq && mq.addEventListener) mq.addEventListener('change', applyTheme);
+
+  /* ---------- 시작 ---------- */
+  function boot() {
+    readPrefs();
+    applyTheme();
+    $('#rateBtn').textContent = state.rate.toFixed(1) + 'x';
+    var lb = $('#loopBtn');
+    if (lb) {
+      lb.classList.toggle('active', state.loop);
+      lb.setAttribute('aria-pressed', String(state.loop));
+      lb.textContent = state.loop ? '🔁 반복 ON' : '🔁 반복 OFF';
+    }
+
+    if (!ALL_DATES.length) {
+      // index.html 인라인 데이터가 비어 있으면 data.json 으로 대체
+      fetch('data.json', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          DATA = d; ALL_DATES = Object.keys(d.lessons || {}).sort();
+          CATS = d.categories || []; HANJA = d.hanja || {};
+          BY_ID = {};
+          ALL_DATES.forEach(function (dt) {
+            (d.lessons[dt].sentences || []).forEach(function (s) { BY_ID[s.id] = { s: s, date: dt }; });
+          });
+          start();
+        })
+        .catch(function () { start(); });
+      return;
+    }
+    start();
+  }
+
+  function start() {
+    var today = todayStr();
+    state.date = DATA.lessons && DATA.lessons[today] ? today : (ALL_DATES[ALL_DATES.length - 1] || today);
+    renderChips();
+    renderDay();
+    if (!ALL_DATES.length) {
+      $('#sentences').innerHTML = '<p class="empty">학습 데이터를 불러오지 못했습니다.<br>잠시 뒤 다시 열어 주세요.</p>';
+    }
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
